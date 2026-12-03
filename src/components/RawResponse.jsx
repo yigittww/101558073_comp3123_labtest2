@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
-// Collapsible viewer for the raw API response JSON - the exact payload the
-// UI above was built from.
+// Expandable panel that shows the raw JSON that came from the API.
 export default function RawResponse({ data }) {
   const [open, setOpen] = useState(false);
   return (

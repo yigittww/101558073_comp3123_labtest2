@@ -3,18 +3,11 @@ import { Subject, from, EMPTY } from "rxjs";
 import { debounceTime, distinctUntilChanged, switchMap, catchError } from "rxjs/operators";
 import { themeForWmo, themeForWwo } from "../utils/weatherTheme";
 
-// ---------------------------------------------------------------------------
-// Weather data service (COMP3123 Lab Test 2)
-//
-// Primary API : Open-Meteo (free, no key) - geocoding + forecast endpoints.
-// Fallback API: wttr.in (free, no key) - used automatically if Open-Meteo
-//               answers with an error (e.g. daily quota), so the app always
-//               shows live data.
-// Optional    : OpenWeatherMap - if a key is provided in .env as
-//               VITE_OWM_API_KEY the OWM current-weather endpoint is used
-//               first (this is the API the sample file weather_api_output.json
-//               in this repo came from).
-// ---------------------------------------------------------------------------
+// Weather API calls live here.
+// Main API is Open-Meteo (free, no key needed). If it gives an error
+// (it has a daily limit) I use wttr.in instead so the page still works.
+// OpenWeatherMap also works if you put a key in .env (VITE_OWM_API_KEY) -
+// the sample file weather_api_output.json in this repo is from that API.
 
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
@@ -24,7 +17,7 @@ const OWM_KEY = import.meta.env.VITE_OWM_API_KEY;
 
 const http = axios.create({ timeout: 12000 });
 
-// --- OpenWeatherMap (only when a key is configured) -------------------------
+// OpenWeatherMap - only used when a key is set in .env
 async function fetchFromOwm(city) {
   const { data } = await http.get(OWM_URL, {
     params: { q: city, appid: OWM_KEY, units: "metric" },
@@ -54,7 +47,7 @@ async function fetchFromOwm(city) {
   });
 }
 
-// --- Open-Meteo (primary, no key) -------------------------------------------
+// Open-Meteo - first find the city, then get its weather
 async function fetchFromOpenMeteo(city) {
   const geo = await http.get(GEO_URL, {
     params: { name: city, count: 1, language: "en", format: "json" },
@@ -104,7 +97,7 @@ async function fetchFromOpenMeteo(city) {
   });
 }
 
-// --- wttr.in (fallback, no key) ----------------------------------------------
+// wttr.in - backup API, one call with the city name
 async function fetchFromWttr(city) {
   const { data } = await http.get(`${WTTR_URL}/${encodeURIComponent(city)}`, { params: { format: "j1" } });
   const cur = data?.current_condition?.[0];
@@ -149,7 +142,7 @@ function normalize(model) {
   return { ...model, fetchedAt: new Date() };
 }
 
-// --- Public API ---------------------------------------------------------------
+// main function used by the app
 export async function fetchWeather(city) {
   const name = (city ?? "").trim();
   if (!name) throw new Error("Type a city name first.");
@@ -160,14 +153,13 @@ export async function fetchWeather(city) {
     return await fetchFromOpenMeteo(name);
   } catch (e) {
     if (e.code === "NOT_FOUND") throw e;
-    return await fetchFromWttr(name); // quota / network fallback
+    return await fetchFromWttr(name); // open-meteo failed, try the backup
   }
 }
 
-// --- RxJS search stream --------------------------------------------------------
-// Search terms are pushed into a Subject; the stream debounces keystrokes,
-// ignores repeats and cancels the previous request when a new term arrives
-// (switchMap). App subscribes once (useEffect) and unsubscribes on unmount.
+// RxJS part: search words go into a Subject. debounce so it does not call
+// the API on every keystroke, switchMap cancels the old request when a
+// new city is typed. App.jsx subscribes to this in useEffect.
 export const searchBus = new Subject();
 
 export function searchResults$(onError) {

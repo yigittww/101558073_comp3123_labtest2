@@ -3,8 +3,7 @@ import { Paper, TextField, Button, InputAdornment, CircularProgress } from "@mui
 import SearchIcon from "@mui/icons-material/Search";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 
-// Controlled search form. The term is handed to the parent through the
-// onSearch prop; the parent pushes it into the RxJS search stream.
+// Search box (controlled form). Sends the city to App with the onSearch prop.
 export default function SearchBar({ onSearch, loading }) {
   const [term, setTerm] = useState("");
 

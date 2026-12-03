@@ -1,5 +1,5 @@
-// Temperature display helper: values are stored in Celsius and converted
-// for display when the user toggles the unit switch (dynamic content).
+// Small helpers. Temps are kept in Celsius and converted to F only
+// when displayed (the unit switch is the dynamic content part).
 export function fmtTemp(celsius, unit) {
   if (celsius === null || celsius === undefined || Number.isNaN(celsius)) return "—";
   const v = unit === "F" ? (celsius * 9) / 5 + 32 : celsius;

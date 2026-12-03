@@ -28,7 +28,7 @@ function Detail({ icon, label, value }) {
   );
 }
 
-// Detail grid: every remaining field of the API response.
+// Grid of the smaller details from the API response.
 export default function WeatherDetails({ data }) {
   const show = (v) => v !== null && v !== undefined && v !== "";
   return (

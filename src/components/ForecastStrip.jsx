@@ -1,8 +1,7 @@
 import { Box, Card, CardContent, Typography, Stack } from "@mui/material";
 import { fmtTemp } from "../utils/format";
 
-// Dynamic extra content: today's hours + the coming days, each with its
-// own condition icon (data comes from the same API response).
+// Extra dynamic content: hours of today + next days, with icons.
 export default function ForecastStrip({ data, unit }) {
   return (
     <Stack spacing={2}>

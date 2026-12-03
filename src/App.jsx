@@ -7,18 +7,16 @@ import ForecastStrip from "./components/ForecastStrip";
 import RawResponse from "./components/RawResponse";
 import { searchBus, searchResults$ } from "./services/weatherService";
 
-// COMP3123 - Lab Test 2 (Week 13)
+// COMP3123 Lab Test 2 - Weather App
 // Yigit Alkoc - 101558073
-//
-// React weather app: state with useState, side effects with useEffect,
-// props between components, and an RxJS observable stream for searches.
+// Uses useState/useEffect, props, and an RxJS stream for the search.
 export default function App() {
-  const [data, setData] = useState(null);      // latest weather model
+  const [data, setData] = useState(null);      // weather data on screen
   const [unit, setUnit] = useState("C");       // °C / °F toggle (dynamic content)
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Subscribe once to the RxJS search stream; the initial term loads Toronto.
+  // Subscribe to the RxJS search stream once and load Toronto first.
   useEffect(() => {
     const sub = searchResults$((err) => {
       setError(err.message || "Something went wrong while fetching the weather.");

@@ -3,8 +3,8 @@ import WbSunnyIcon from "@mui/icons-material/WbSunny";
 import NightlightIcon from "@mui/icons-material/Nightlight";
 import { fmtTemp, fmtDateTime } from "../utils/format";
 
-// Hero card: the main facts of the API response (location, temperature,
-// condition + icon, feels-like, min/max) plus the °C/°F unit toggle.
+// Top card with the main info: city, big temperature, icon, feels like,
+// high/low and the C/F switch.
 export default function CurrentWeather({ data, unit, onToggleUnit }) {
   const { theme } = data;
   return (

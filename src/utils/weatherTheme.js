@@ -1,6 +1,6 @@
-// Maps weather condition codes from both providers to a display group,
-// an OpenWeatherMap icon code and a colour theme (gradient + accent).
-// Icon images: https://openweathermap.org/img/wn/{icon}@2x.png
+// This file turns the weather codes from the APIs into a group
+// (clear, rain, snow...) + an OpenWeatherMap icon + background colours.
+// Icon images come from https://openweathermap.org/img/wn/{icon}@2x.png
 
 const GROUPS = {
   clear:   { label: "Clear Sky",    day: ["#f7b733", "#fc4a1a"], night: ["#0f2027", "#2c5364"], accent: "#ffcf56" },
